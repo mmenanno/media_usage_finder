@@ -53,7 +53,7 @@ RUN --mount=type=cache,target=/go/pkg/mod,sharing=locked \
 
 
 # Runtime stage
-FROM alpine:3.25
+FROM alpine:3.25 AS runtime
 
 # Only ca-certificates (HTTPS to upstream services). The healthcheck uses
 # `media-finder healthcheck`, so wget/curl aren't needed. The sqlite CLI
