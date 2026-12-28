@@ -291,7 +291,7 @@ Designed for large media servers:
 
 ### Prerequisites
 
-- Go 1.21+
+- Go 1.27+
 - Node.js (for Tailwind CSS)
 - SQLite
 

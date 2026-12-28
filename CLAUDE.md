@@ -13,7 +13,7 @@
 
 ### Tech Stack
 
-- **Backend**: Go 1.25+
+- **Backend**: Go 1.27+
 - **Database**: SQLite with WAL mode, FTS5, comprehensive indexing
 - **Frontend**: HTMX for dynamic updates, Tailwind CSS for styling, Chart.js for visualizations
 - **Real-time**: HTTP polling today; SSE infrastructure exists for log streaming. Migration to push-based progress is planned (see `plans/005-sse-progress.md` if present).
@@ -44,8 +44,8 @@ make tailwind             # Build Tailwind CSS (required after HTML/class change
 npx tailwindcss -i ./web/static/css/input.css -o ./web/static/css/styles.css --minify
 
 # Testing
-make test                 # Run all Go tests (note: no test files yet — refactor work has been
-                          # mechanical, but new features should ship with tests)
+make test                 # Run all Go tests (coverage is still thin; new features should ship
+                          # with tests)
 
 # Docker
 make docker-build         # Build Docker image (uses VERSION file)

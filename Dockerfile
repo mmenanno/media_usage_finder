@@ -3,7 +3,7 @@
 # binary via `//go:embed` (see web/web.go), so the runtime stage carries
 # only the binary itself plus a couple of OS packages.
 
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 # Build deps:
 #   nodejs/npm  -> Tailwind CSS pipeline
@@ -53,12 +53,13 @@ RUN --mount=type=cache,target=/go/pkg/mod,sharing=locked \
 
 
 # Runtime stage
-FROM alpine:latest
+FROM alpine:3.25 AS runtime
 
 # Only ca-certificates (HTTPS to upstream services). The healthcheck uses
 # `media-finder healthcheck`, so wget/curl aren't needed. The sqlite CLI
 # isn't installed either — FTS5 is compiled into the binary.
-RUN apk --no-cache add ca-certificates
+# `upgrade` picks up security fixes published since the base image was cut.
+RUN apk --no-cache upgrade && apk --no-cache add ca-certificates
 
 WORKDIR /app
 
