@@ -17,7 +17,7 @@ Thank you for your interest in contributing to Media Usage Finder!
 
 ### Prerequisites
 
-- Go 1.21 or higher
+- Go 1.27 or higher
 - Node.js (for Tailwind CSS)
 - SQLite
 - Make
